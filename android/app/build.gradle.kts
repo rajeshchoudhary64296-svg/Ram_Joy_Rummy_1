@@ -14,7 +14,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.kalpanagsa.ginrummy"
+    namespace = "com.kalpanagsa.joyrummy"
     compileSdk = 36
     ndkVersion = "28.2.13676358"
 
@@ -24,11 +24,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.kalpanagsa.ginrummy"
+        applicationId = "com.kalpanagsa.joyrummy"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 1
+        versionName = "1.0.0"
     }
 
     signingConfigs {
@@ -41,6 +41,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             signingConfig = signingConfigs.getByName("release")
         }

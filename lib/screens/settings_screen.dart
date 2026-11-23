@@ -17,7 +17,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final UserSessionService _session = UserSessionService();
   final AudioManager _audio = AudioManager();
 
-  static const String appPackageName = 'com.kalpanagsa.ginrummy';
+  static const String appPackageName = 'com.kalpanagsa.joyrummy';
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=$appPackageName';
   static const String supportEmail = 'support@mohangc.com';

@@ -26,7 +26,7 @@ class _LoadingScreenState extends State<LoadingScreen>
   bool _hasNavigated = false;
 
   static const String backgroundAssetPath =
-      'assets/images/loading_page_background.png';
+      'assets/images/loading page background icon .png';
 
   @override
   void initState() {
@@ -118,100 +118,125 @@ class _LoadingScreenState extends State<LoadingScreen>
   @override
   Widget build(BuildContext context) {
     final progressValue = _progressAnimation.value;
+    final progressPercent = (progressValue * 100).clamp(0, 100).toInt();
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1B0E07), // Dark wood base
+      backgroundColor: const Color(0xFF140A05),
       body: Stack(
         children: [
-          // Full-Screen Edge-to-Edge Artwork (Fills entire screen from top to bottom)
+          // Full-Screen Edge-to-Edge Background Image
           Positioned.fill(
             child: Image.asset(
               backgroundAssetPath,
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (context, error, stackTrace) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: Text(
-                      'Missing background asset:\n$backgroundAssetPath',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.redAccent,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
+                return Image.asset(
+                  'assets/images/loading page background icon.png',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
+                  errorBuilder: (context, e, st) {
+                    return Image.asset(
+                      'assets/images/loading_page_background.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                    );
+                  },
                 );
               },
             ),
           ),
 
-          // Dynamic Flutter Overlay: Premium Unity-Style Loading Component
+          // Responsive Foreground Content Overlay
           SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final double screenWidth = constraints.maxWidth;
                 final double maxContentWidth =
-                    screenWidth > 600 ? 480 : screenWidth * 0.84;
+                    screenWidth > 600 ? 460 : screenWidth * 0.84;
 
                 return Column(
                   children: [
-                    const Spacer(flex: 12),
+                    const Spacer(flex: 14),
 
-                    // Progress Component positioned neatly near bottom
+                    // Progress & Text Overlay Container
                     Center(
                       child: Container(
                         width: maxContentWidth,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
-                          vertical: 10,
+                          vertical: 12,
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Premium Game-Style "Loading..." Typography
-                            Text(
-                              'Loading...',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFFFFFDD0),
-                                letterSpacing: 2.5,
-                                shadows: [
-                                  Shadow(
-                                    color: const Color(0xFFFFD700)
-                                        .withValues(alpha: 0.9 * _glowAnimation.value),
-                                    blurRadius: 14,
+                            // Loading Text & Percentage Row
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Loading Joy Rummy...',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: const Color(0xFFFFFDD0),
+                                    letterSpacing: 1.5,
+                                    shadows: [
+                                      Shadow(
+                                        color: const Color(0xFFFFD700)
+                                            .withValues(alpha: 0.9 * _glowAnimation.value),
+                                        blurRadius: 14,
+                                      ),
+                                      Shadow(
+                                        color: const Color(0xFFFFFDD0)
+                                            .withValues(alpha: 0.7),
+                                        blurRadius: 4,
+                                      ),
+                                      const Shadow(
+                                        color: Colors.black,
+                                        offset: Offset(2, 2),
+                                        blurRadius: 6,
+                                      ),
+                                    ],
                                   ),
-                                  Shadow(
-                                    color: const Color(0xFFFFFDD0)
-                                        .withValues(alpha: 0.7),
-                                    blurRadius: 4,
+                                ),
+                                Text(
+                                  '$progressPercent%',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w900,
+                                    color: const Color(0xFFFFD700),
+                                    letterSpacing: 1.0,
+                                    shadows: [
+                                      Shadow(
+                                        color: const Color(0xFFFFD700)
+                                            .withValues(alpha: 0.8 * _glowAnimation.value),
+                                        blurRadius: 10,
+                                      ),
+                                      const Shadow(
+                                        color: Colors.black,
+                                        offset: Offset(2, 2),
+                                        blurRadius: 6,
+                                      ),
+                                    ],
                                   ),
-                                  const Shadow(
-                                    color: Colors.black,
-                                    offset: Offset(2, 2),
-                                    blurRadius: 5,
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
 
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 10),
 
-                            // Premium Glowing Unity-Style Loading Bar
+                            // Premium Glowing Gold Loading Bar
                             Container(
-                              height: 28,
+                              height: 26,
                               width: double.infinity,
-                              padding: const EdgeInsets.all(3.5),
+                              padding: const EdgeInsets.all(3.0),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF140A05), // Dark carved wood slot
+                                color: const Color(0xFF100702),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: const Color(0xFFFFD700), // Polished gold border
-                                  width: 2.5,
+                                  color: const Color(0xFFFFD700),
+                                  width: 2.2,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
@@ -221,7 +246,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                                   ),
                                   BoxShadow(
                                     color: const Color(0xFFFFD700).withValues(
-                                        alpha: 0.45 * _glowAnimation.value),
+                                        alpha: 0.5 * _glowAnimation.value),
                                     blurRadius: 14,
                                     spreadRadius: 1,
                                   ),
@@ -238,32 +263,32 @@ class _LoadingScreenState extends State<LoadingScreen>
                                         borderRadius: BorderRadius.circular(12),
                                         child: Stack(
                                           children: [
-                                            // Vivid Neon-Green Progress Fill
+                                            // Vivid Casino Gold Progress Bar Fill
                                             Container(
                                               width: barWidth,
                                               height: double.infinity,
                                               decoration: BoxDecoration(
                                                 gradient: const LinearGradient(
                                                   colors: [
-                                                    Color(0xFF00FF87), // Electric neon green
-                                                    Color(0xFF60EFF0), // Cyan green highlight
-                                                    Color(0xFF00E676), // Bright neon green
-                                                    Color(0xFF00C853), // Deep gaming green
+                                                    Color(0xFFFFF59D), // Light Gold Highlight
+                                                    Color(0xFFFFD700), // Pure Gold
+                                                    Color(0xFFFFB300), // Amber Gold
+                                                    Color(0xFFFF8F00), // Deep Gold
                                                   ],
                                                   stops: [0.0, 0.35, 0.7, 1.0],
                                                 ),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xFF00FF87)
+                                                    color: const Color(0xFFFFD700)
                                                         .withValues(alpha: 0.9),
-                                                    blurRadius: 14,
+                                                    blurRadius: 12,
                                                     spreadRadius: 2,
                                                   ),
                                                 ],
                                               ),
                                             ),
 
-                                            // Moving Light Highlight / Shimmer Beam
+                                            // Moving Shimmer Beam
                                             if (barWidth > 0)
                                               Positioned(
                                                 left: barWidth * _shimmerAnimation.value,
@@ -283,19 +308,19 @@ class _LoadingScreenState extends State<LoadingScreen>
                                                 ),
                                               ),
 
-                                            // Glossy Glass Top Reflection Highlight
+                                            // Glass Reflection Top Edge
                                             Positioned(
                                               top: 0,
                                               left: 0,
                                               right: 0,
-                                              height: 10,
+                                              height: 9,
                                               child: Container(
                                                 decoration: BoxDecoration(
                                                   gradient: LinearGradient(
                                                     begin: Alignment.topCenter,
                                                     end: Alignment.bottomCenter,
                                                     colors: [
-                                                      Colors.white.withValues(alpha: 0.4),
+                                                      Colors.white.withValues(alpha: 0.45),
                                                       Colors.white.withValues(alpha: 0.0),
                                                     ],
                                                   ),
@@ -315,7 +340,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                       ),
                     ),
 
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
                   ],
                 );
               },

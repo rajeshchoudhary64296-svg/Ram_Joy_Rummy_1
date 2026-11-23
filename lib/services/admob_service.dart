@@ -10,15 +10,15 @@ class AdMobService {
 
   // Official Production AdMob Ad Unit IDs
   static const String appOpenAdUnitId =
-      'ca-app-pub-1172860349270350/2419923314';
+      'ca-app-pub-1172860349270350/5621404368';
   static const String interstitialAdUnitId =
-      'ca-app-pub-1172860349270350/1793237351';
+      'ca-app-pub-1172860349270350/5910720960';
   static const String rewardedAdUnitId =
-      'ca-app-pub-1172860349270350/9806177481';
+      'ca-app-pub-1172860349270350/5425963246';
   static const String bannerAdUnitId =
-      'ca-app-pub-1172860349270350/4279799897';
+      'ca-app-pub-1172860349270350/1078242868';
   static const String nativeAdUnitId =
-      'ca-app-pub-1172860349270350/6359168329';
+      'ca-app-pub-1172860349270350/8573589501';
 
   AppOpenAd? _appOpenAd;
   DateTime? _appOpenLoadTime;

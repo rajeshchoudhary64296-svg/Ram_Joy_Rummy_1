@@ -1,5 +1,3 @@
-package com.kalpanagsa.ginrummy
+package com.kalpanagsa.joyrummy
 
-import io.flutter.embedding.android.FlutterActivity
-
-class MainActivity : FlutterActivity()
+// Retained for package namespace migration compatibility
