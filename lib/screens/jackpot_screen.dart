@@ -152,7 +152,7 @@ class _JackpotScreenState extends State<JackpotScreen>
 
     // Requirement 4: On 4th spin attempt (0/3 remaining), trigger Rewarded Ad. Grant 3 new spins upon completion.
     if (_freeSpinsRemaining <= 0) {
-      _showRewardedAdPlaceholderDialog();
+      _showRewardedAdDialog();
       return;
     }
 
@@ -311,7 +311,7 @@ class _JackpotScreenState extends State<JackpotScreen>
     }
   }
 
-  void _showRewardedAdPlaceholderDialog() {
+  void _showRewardedAdDialog() {
     AdMobService().showRewardedAd(
       isLandscape: false,
       onRewardEarned: (amount) {

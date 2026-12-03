@@ -10,21 +10,25 @@ class AdMobService {
 
   // Official Production AdMob Ad Unit IDs
   static const String appOpenAdUnitId =
-      'ca-app-pub-1172860349270350/5621404368';
+      'ca-app-pub-2420927493807937/4982301614';
   static const String interstitialAdUnitId =
-      'ca-app-pub-1172860349270350/5910720960';
+      'ca-app-pub-2420927493807937/7268719456';
   static const String rewardedAdUnitId =
-      'ca-app-pub-1172860349270350/5425963246';
+      'ca-app-pub-2420927493807937/5719834064';
   static const String bannerAdUnitId =
-      'ca-app-pub-1172860349270350/1078242868';
+      'ca-app-pub-2420927493807937/2007372657';
   static const String nativeAdUnitId =
-      'ca-app-pub-1172860349270350/8573589501';
+      'ca-app-pub-2420927493807937/7009699158';
 
   AppOpenAd? _appOpenAd;
   DateTime? _appOpenLoadTime;
+  bool _isLoadingAppOpen = false;
 
   InterstitialAd? _interstitialAd;
+  bool _isLoadingInterstitial = false;
+
   RewardedAd? _rewardedAd;
+  bool _isLoadingRewarded = false;
 
   bool _isShowingAd = false;
   bool _isInitialized = false;
@@ -59,7 +63,8 @@ class AdMobService {
 
   // --- App Open Ads Policy-Safe Central Controller ---
   void loadAppOpenAd() {
-    if (_appOpenAd != null) return;
+    if (_appOpenAd != null || _isLoadingAppOpen) return;
+    _isLoadingAppOpen = true;
 
     AppOpenAd.load(
       adUnitId: appOpenAdUnitId,
@@ -68,12 +73,14 @@ class AdMobService {
         onAdLoaded: (ad) {
           _appOpenAd = ad;
           _appOpenLoadTime = DateTime.now();
+          _isLoadingAppOpen = false;
           debugPrint('AppOpenAd loaded successfully');
         },
         onAdFailedToLoad: (error) {
           debugPrint('AppOpenAd failed to load: $error');
           _appOpenAd = null;
           _appOpenLoadTime = null;
+          _isLoadingAppOpen = false;
         },
       ),
     );
@@ -191,7 +198,8 @@ class AdMobService {
 
   // --- Interstitial Ads ---
   void loadInterstitialAd() {
-    if (_interstitialAd != null) return;
+    if (_interstitialAd != null || _isLoadingInterstitial) return;
+    _isLoadingInterstitial = true;
 
     InterstitialAd.load(
       adUnitId: interstitialAdUnitId,
@@ -199,11 +207,13 @@ class AdMobService {
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitialAd = ad;
+          _isLoadingInterstitial = false;
           debugPrint('InterstitialAd loaded successfully');
         },
         onAdFailedToLoad: (error) {
           debugPrint('InterstitialAd failed to load: $error');
           _interstitialAd = null;
+          _isLoadingInterstitial = false;
         },
       ),
     );
@@ -263,7 +273,8 @@ class AdMobService {
 
   // --- Rewarded Ads ---
   void loadRewardedAd() {
-    if (_rewardedAd != null) return;
+    if (_rewardedAd != null || _isLoadingRewarded) return;
+    _isLoadingRewarded = true;
 
     RewardedAd.load(
       adUnitId: rewardedAdUnitId,
@@ -271,11 +282,13 @@ class AdMobService {
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewardedAd = ad;
+          _isLoadingRewarded = false;
           debugPrint('RewardedAd loaded successfully');
         },
         onAdFailedToLoad: (error) {
           debugPrint('RewardedAd failed to load: $error');
           _rewardedAd = null;
+          _isLoadingRewarded = false;
         },
       ),
     );
@@ -412,7 +425,7 @@ class _AdMobBannerWidgetState extends State<AdMobBannerWidget> {
   }
 }
 
-// Reusable AdMob Native Advanced Test Widget
+// Reusable AdMob Native Advanced Widget
 class AdMobNativeWidget extends StatefulWidget {
   final double height;
   const AdMobNativeWidget({

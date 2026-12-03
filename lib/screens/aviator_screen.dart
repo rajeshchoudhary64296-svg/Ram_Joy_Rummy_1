@@ -191,7 +191,7 @@ class _AviatorScreenState extends State<AviatorScreen>
     if (_gameState == AviatorState.flying) return;
 
     if (_freeBetsRemaining <= 0) {
-      _showRewardedAdPlaceholderDialog();
+      _showRewardedAdDialog();
       return;
     }
 
@@ -536,7 +536,7 @@ class _AviatorScreenState extends State<AviatorScreen>
     }
   }
 
-  void _showRewardedAdPlaceholderDialog() {
+  void _showRewardedAdDialog() {
     if (_isAdLaunching) return;
 
     setState(() {

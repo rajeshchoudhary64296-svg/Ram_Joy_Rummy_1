@@ -642,7 +642,7 @@ class _SpinWheelScreenState extends State<SpinWheelScreen>
 
                   const SizedBox(height: 16),
 
-                  // 6. Google AdMob Native Advanced Test Ad Component (Requirement 3)
+                  // 6. Google AdMob Native Advanced Ad Component (Requirement 3)
                   const AdMobNativeWidget(height: 110),
 
                   const SizedBox(height: 24),

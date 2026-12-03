@@ -279,7 +279,7 @@ class _GameZoneScreenState extends State<GameZoneScreen> {
 
                 const SizedBox(height: 6),
 
-                // Game Zone List with Native Advanced Test Ad at Bottom
+                // Game Zone List with Native Advanced Ad at Bottom
                 Expanded(
                   child: ListView.builder(
                     physics: const BouncingScrollPhysics(),
@@ -290,7 +290,7 @@ class _GameZoneScreenState extends State<GameZoneScreen> {
                       if (index < _games.length) {
                         return _buildGameCard(_games[index]);
                       } else {
-                        // Native Advanced Test Ad at the bottom of the games list
+                        // Native Advanced Ad at the bottom of the games list
                         return const Padding(
                           padding: EdgeInsets.only(top: 4, bottom: 20),
                           child: AdMobNativeWidget(height: 110),

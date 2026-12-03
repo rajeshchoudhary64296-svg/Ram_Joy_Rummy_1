@@ -141,7 +141,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
     }
   }
 
-  // Requirement 1: Rewarded Test Ad on COLLECT Button (Coins credited ONLY on callback)
+  // Requirement 1: Rewarded Ad on COLLECT Button (Coins credited ONLY on callback)
   void _handleCollectCoinsAd() {
     if (_isRewardCoinsCollected || _isCollectingReward || _coinsEarnedThisSession <= 0) {
       return;
@@ -197,7 +197,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
     );
   }
 
-  // Requirement 2: Interstitial Test Ad on PLAY AGAIN
+  // Requirement 2: Interstitial Ad on PLAY AGAIN
   void _handlePlayAgainAd() {
     if (_isNavigatingAd) return;
     _isNavigatingAd = true;
@@ -212,7 +212,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
     );
   }
 
-  // Requirement 3: Interstitial Test Ad on CHANGE LEVEL
+  // Requirement 3: Interstitial Ad on CHANGE LEVEL
   void _handleChangeLevelAd() {
     if (_isNavigatingAd) return;
     _isNavigatingAd = true;
@@ -378,7 +378,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
 
           const SizedBox(height: 16),
 
-          // Google AdMob Native Advanced Test Ad Component (Choose Level View)
+          // Google AdMob Native Advanced Ad Component (Choose Level View)
           const AdMobNativeWidget(height: 110),
 
           const SizedBox(height: 20),
@@ -835,7 +835,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
                     ),
                   ),
                 ] else if (_coinsEarnedThisSession > 0) ...[
-                  // Prominent COLLECT Button (Triggers Rewarded Test Ad)
+                  // Prominent COLLECT Button (Triggers Rewarded Ad)
                   SizedBox(
                     width: 230,
                     height: 48,
@@ -889,7 +889,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
 
           const SizedBox(height: 24),
 
-          // 4. PLAY AGAIN Button with Interstitial Test Ad (Requirement 2)
+          // 4. PLAY AGAIN Button with Interstitial Ad (Requirement 2)
           SizedBox(
             width: 220,
             height: 52,
@@ -919,7 +919,7 @@ class _MathQuizScreenState extends State<MathQuizScreen> {
 
           const SizedBox(height: 14),
 
-          // 5. CHANGE LEVEL Button with Interstitial Test Ad (Requirement 3)
+          // 5. CHANGE LEVEL Button with Interstitial Ad (Requirement 3)
           SizedBox(
             width: 220,
             height: 48,

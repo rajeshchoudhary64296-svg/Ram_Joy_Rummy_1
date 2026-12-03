@@ -174,32 +174,37 @@ class _LoadingScreenState extends State<LoadingScreen>
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  'Loading Joy Rummy...',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w800,
-                                    color: const Color(0xFFFFFDD0),
-                                    letterSpacing: 1.5,
-                                    shadows: [
-                                      Shadow(
-                                        color: const Color(0xFFFFD700)
-                                            .withValues(alpha: 0.9 * _glowAnimation.value),
-                                        blurRadius: 14,
-                                      ),
-                                      Shadow(
-                                        color: const Color(0xFFFFFDD0)
-                                            .withValues(alpha: 0.7),
-                                        blurRadius: 4,
-                                      ),
-                                      const Shadow(
-                                        color: Colors.black,
-                                        offset: Offset(2, 2),
-                                        blurRadius: 6,
-                                      ),
-                                    ],
+                                Expanded(
+                                  child: Text(
+                                    'Loading Joy Rummy...',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                      color: const Color(0xFFFFFDD0),
+                                      letterSpacing: 1.5,
+                                      shadows: [
+                                        Shadow(
+                                          color: const Color(0xFFFFD700)
+                                              .withValues(alpha: 0.9 * _glowAnimation.value),
+                                          blurRadius: 14,
+                                        ),
+                                        Shadow(
+                                          color: const Color(0xFFFFFDD0)
+                                              .withValues(alpha: 0.7),
+                                          blurRadius: 4,
+                                        ),
+                                        const Shadow(
+                                          color: Colors.black,
+                                          offset: Offset(2, 2),
+                                          blurRadius: 6,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
+                                const SizedBox(width: 8),
                                 Text(
                                   '$progressPercent%',
                                   style: TextStyle(

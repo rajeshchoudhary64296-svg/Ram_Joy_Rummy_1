@@ -845,7 +845,7 @@ class _ColorBlockScreenState extends State<ColorBlockScreen>
     );
   }
 
-  // Daily Bonus Dialog (Using Original Gift PNG & Rewarded Test Ad)
+  // Daily Bonus Dialog (Using Original Gift PNG & Rewarded Ad)
   void _handleDailyBonus() {
     final messenger = ScaffoldMessenger.of(context);
 
@@ -974,7 +974,7 @@ class _ColorBlockScreenState extends State<ColorBlockScreen>
     );
   }
 
-  // Game Over Modal (Single Centered RESTART Button with Interstitial Test Ad in Portrait Mode)
+  // Game Over Modal (Single Centered RESTART Button with Interstitial Ad in Portrait Mode)
   void _handleGameOver() {
     _fallTimer?.cancel();
     setState(() {

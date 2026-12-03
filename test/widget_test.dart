@@ -14,12 +14,12 @@ import 'package:ram_1_gin_rummy/screens/scratch_card_screen.dart';
 import 'package:ram_1_gin_rummy/screens/spin_wheel_screen.dart';
 
 void main() {
-  testWidgets('Gin Rummy app smoke test - LoadingScreen displays progress UI',
+  testWidgets('Joy Rummy app smoke test - LoadingScreen displays progress UI',
       (WidgetTester tester) async {
     await tester.pumpWidget(const GinRummyApp());
 
     expect(find.byType(LoadingScreen), findsOneWidget);
-    expect(find.text('Loading...'), findsOneWidget);
+    expect(find.textContaining('Loading'), findsOneWidget);
   });
 
   testWidgets(
@@ -33,7 +33,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Loading...'), findsOneWidget);
+    expect(find.textContaining('Loading'), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
 
     // Fast-forward animation duration and let page transition settle

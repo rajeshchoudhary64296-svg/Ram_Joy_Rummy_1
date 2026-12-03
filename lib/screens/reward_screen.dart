@@ -230,7 +230,7 @@ class _RewardScreenState extends State<RewardScreen> {
 
                         const SizedBox(height: 16),
 
-                        // 3. Google AdMob Native Advanced Test Ad Component
+                        // 3. Google AdMob Native Advanced Ad Component
                         const AdMobNativeWidget(height: 110),
 
                         const SizedBox(height: 16),
